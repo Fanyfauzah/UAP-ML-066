@@ -8,18 +8,16 @@
 </div>
 
 ---
-
 ## 📋 Daftar Isi
-. Overview 
-· Dataset 
-· Arsitektur Model 
-· Perbandingan Performa 
-· Analisis Error 
-· LIME 
-· Instalasi 
-· Live Demo 
-· Struktur Proyek
-
+- [Overview](#-overview)
+- [Dataset](#-dataset)
+- [Arsitektur Model](#%EF%B8%8F-arsitektur-model)
+- [Perbandingan Performa](#-perbandingan-performa-data-uji-6812)
+- [Analisis Error](#-analisis-error)
+- [LIME](#-explainable-ai-lime)
+- [Instalasi](#-instalasi)
+- [Live Demo](#-live-demo)
+- [Struktur Proyek](#-struktur-proyek)
 ---
 
 ## 🎯 Overview
