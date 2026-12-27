@@ -134,14 +134,17 @@ _Isi tautan demo_
 
 ## 📁 Struktur Proyek
 ```
-├── app.py
-├── preprocess.py
-├── templates/index.html
-├── assets/
-├── deploy/        # versi Streamlit
-├── source_code/   # notebook pelatihan
-├── requirements.txt
-└── README.md
+├── assets/            # grafik untuk README
+├── deploy/            # versi Streamlit
+├── indobert_maxim/    # file model IndoBERT
+├── source_code/       # notebook pelatihan
+├── templates/         # index.html (tampilan web)
+├── .gitignore
+├── README.md
+├── app.py             # backend Flask
+├── bilstm.pt          # model BiLSTM
+├── preprocess.py      # pembersihan teks
+└── requirements.txt
 ```
 
 ## 🛠️ Teknologi
