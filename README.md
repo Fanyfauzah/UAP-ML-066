@@ -10,7 +10,15 @@
 ---
 
 ## 📋 Daftar Isi
-Overview · Dataset · Arsitektur Model · Perbandingan Performa · Analisis Error · LIME · Instalasi · Live Demo · Struktur Proyek
+. Overview 
+· Dataset 
+· Arsitektur Model 
+· Perbandingan Performa 
+· Analisis Error 
+· LIME 
+· Instalasi 
+· Live Demo 
+· Struktur Proyek
 
 ---
 
