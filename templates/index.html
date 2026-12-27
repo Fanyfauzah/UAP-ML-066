@@ -1,0 +1,75 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dasbor Sentimen Maxim</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6f9;--card:#fff;--line:#f8cddb;--pink:#e96d94;--soft:#fde3ec;--mint:#a9dfcb;--peach:#ffcf9f;--fg:#5a3342}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px Poppins,sans-serif}
+.wrap{display:grid;grid-template-columns:190px 1fr;gap:12px;max-width:1280px;margin:auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 14px #e96d9414;min-width:0}
+h1{font:700 36px 'Dancing Script',cursive;color:var(--pink);margin:0}
+h3{font-size:12px;text-transform:uppercase;text-align:center;background:var(--soft);border-radius:8px;padding:5px;margin:0 0 10px}
+nav a{display:block;padding:7px;color:inherit;text-decoration:none;border-radius:8px}nav a:hover{background:var(--soft)}
+main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}
+.kpi{text-align:center}.kpi b{display:block;font-size:22px;color:var(--pink)}
+textarea,select,button{font:inherit;color:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-top:8px}
+button{background:var(--soft);cursor:pointer;font-weight:600}#btn{background:var(--pink);color:#fff}
+.bar{background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:7px}.bar i{display:block;height:11px;background:var(--pink)}
+.donut{width:150px;height:150px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(var(--card) 42%,#0000 43%),conic-gradient(var(--mint) 0 77.3%,#f49ab6 0 96.4%,var(--peach) 0)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+.chip{display:inline-block;padding:4px 10px;margin:3px;border-radius:99px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.s7,.s5,.s4{grid-column:span 12}.s3{grid-column:span 6}}
+/* responsif */
+.wrap{grid-template-columns:190px minmax(0,1fr)}
+.card{overflow-x:auto;overflow-wrap:anywhere}
+.kpi{overflow-wrap:normal}
+table{overflow-wrap:normal}
+#hasil h2{margin-top:0}
+@media(max-width:850px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ aside nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px}
+ aside nav h3{display:none}
+ aside nav a{background:var(--soft);flex:none}
+}
+@media(max-width:520px){
+ .wrap{padding:8px;gap:8px}main{gap:8px}
+ .card{padding:10px}h1{font-size:28px}
+ .kpi b{font-size:18px}
+ table{font-size:11px}td,th{padding:6px 3px}
+ textarea,select,button{font-size:16px;min-height:44px}
+}
+</style></head><body><div class="wrap">
+<aside><nav class="card"><h3>Navigasi</h3><a href="#top">🏠 Dasbor</a><a href="#analisis">💬 Analisis Ulasan</a><a href="#model">📊 Performa Model</a><a href="#data">🗂️ Dataset</a></nav></aside>
+<main id="top">
+<header class="card s12"><h1>✿ Sentimen Maxim ✿</h1>Dasbor klasifikasi ulasan dengan BiLSTM, IndoBERT, dan LIME</header>
+<div class="card kpi s3">🗂️ Total Data<b>54.349</b></div><div class="card kpi s3">✨ Accuracy Terbaik<b>91,21%</b></div>
+<div class="card kpi s3">🎯 F1 Macro Terbaik<b>0,6637</b></div><div class="card kpi s3">🏆 Model Terpilih<b>IndoBERT</b></div>
+<section class="card s5" id="analisis"><h3>Tulis Ulasan</h3><textarea id="teks" rows="5" maxlength="1000" placeholder="Bagaimana pengalamanmu?"></textarea>
+<button type="button" onclick="teks.value='driver nya ramah tapi aplikasinya sering error dan lama sekali'">Pakai contoh</button>
+<select>{% for m in model %}<option>{{m}}</option>{% endfor %}</select><button id="btn" onclick="kirim()">Analisis 💗</button></section>
+<section class="card s7"><h3>Hasil Prediksi &amp; LIME</h3><div id="hasil">Hasil akan muncul di sini 🌷</div></section>
+<section class="card s7" id="model"><h3>Perbandingan Model (Data Uji)</h3><table><tr><th>Model</th><th>Accuracy</th><th>F1 Macro</th><th>F1 Weighted</th></tr>
+<tr><td>BiLSTM</td><td>85,69%</td><td>0,6022</td><td>0,8575</td></tr><tr><td>IndoBERT 🏆</td><td>91,21%</td><td>0,6637</td><td>0,9125</td></tr><tr><td>Ensemble</td><td>91,21%</td><td>0,6615</td><td>0,9123</td></tr></table></section>
+<section class="card s5"><h3>F1 IndoBERT per Kelas</h3>Positif 0,9643<div class="bar"><i style="width:96.4%"></i></div>Negatif 0,8389<div class="bar"><i style="width:83.9%"></i></div>Netral 0,1880<div class="bar"><i style="width:18.8%"></i></div></section>
+<section class="card s4" id="data"><h3>Distribusi Data Uji</h3><div class="donut"></div><span class="dot" style="background:var(--mint)"></span>Positif 77,3%<br><span class="dot" style="background:#f49ab6"></span>Negatif 19,1%<br><span class="dot" style="background:var(--peach)"></span>Netral 3,6%</section>
+<section class="card s4"><h3>Alur Dataset</h3><table><tr><td>Data mentah</td><td>100.000</td></tr><tr><td>Data unik bersih</td><td>45.408</td></tr><tr><td>Setelah augmentasi</td><td>54.349</td></tr><tr><td>Pembagian</td><td>70/15/15</td></tr></table></section>
+<section class="card s4"><h3>Catatan Analisis</h3>🌸 IndoBERT unggul, terutama pada kelas negatif.<br><br>🌸 Kelas netral masih lemah.<br><br>🌸 Ensemble tidak menambah performa.</section>
+</main></div>
+<script>
+const N=['negatif','netral','positif'],ID=id=>document.getElementById(id);
+const teks=ID('teks'),btn=ID('btn'),hasil=ID('hasil'),pilih=document.querySelector('select');
+function el(tag,isi,p){const e=document.createElement(tag);e.textContent=isi;p.appendChild(e);return e}
+async function kirim(){
+ btn.disabled=true;btn.textContent='Memproses…';hasil.textContent='';
+ try{
+  const r=await fetch('/prediksi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({teks:teks.value,model:pilih.value})});
+  const d=await r.json();if(d.error)throw new Error(d.error);
+  el('h2',({negatif:'😞 ',netral:'😐 ',positif:'😊 '})[d.label]+d.label,hasil);
+  d.prob.forEach((p,i)=>{el('div',N[i]+' '+(p*100).toFixed(1)+'%',hasil);const b=el('div','',hasil);b.className='bar';el('i','',b).style.width=p*100+'%'});
+  el('p','Kata berpengaruh: hijau mendukung, merah muda melawan.',hasil);
+  d.kata.forEach(([k,w])=>{const s=el('span',k+' '+w.toFixed(3),hasil);s.className='chip';s.style.background=w>0?'#a9dfcb':'#f8b4c8'});
+ }catch(e){hasil.textContent=e.message}
+ btn.disabled=false;btn.textContent='Analisis 💗';
+}
+</script></body></html>
