@@ -1,0 +1,4 @@
+indobert_maxim/
+__pycache__/
+*.zip
+cloudflared.exe
