@@ -24,7 +24,7 @@ Proyek ini mengklasifikasikan ulasan aplikasi ride-hailing Maxim menjadi **negat
 
 ## 📊 Dataset
 - **Aplikasi:** [Maxim di Google Play](https://play.google.com/store/apps/details?id=com.taxsee.taxsee)
-- **Sumber unduhan CSV:** _isi tautan_
+- **Sumber unduhan CSV:** [https://www.kaggle.com/datasets/pandaa12/maxim-app-reviews-indonesia-google-play-store]
 - **Label:** rating 1–2 negatif, 3 netral, 4–5 positif
 
 | Tahap | Jumlah |
@@ -140,4 +140,4 @@ _Isi tautan demo_
 Python, PyTorch, Transformers, LIME, scikit-learn, pandas, Flask
 
 ## 👤 Penyusun
-_Nama – NIM – GitHub_
+Fany Fauzah – 202310370311066 – @Fanyfauzah
