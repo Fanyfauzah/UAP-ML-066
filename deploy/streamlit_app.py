@@ -3,7 +3,7 @@ import streamlit as st
 from lime.lime_text import LimeTextExplainer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.environ.setdefault('BERT_PATH', 'Fanyfauzah/indobert-maxim')
+os.environ.setdefault('BERT_PATH', 'Fanyyyyy/indobert-sentimen-maxim')
 
 st.set_page_config(page_title='Sentimen Maxim', page_icon='🌸', layout='wide')
 st.markdown("""<style>
@@ -22,6 +22,14 @@ textarea,[data-baseweb="select"]>div,[data-baseweb="textarea"]{background:#fff!i
 .bar{background:#fde3ec;border-radius:9px;margin-bottom:8px}.bar i{display:block;height:11px;border-radius:9px;background:#e96d94}
 .donut{width:150px;height:150px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(#fff 42%,#0000 43%),conic-gradient(#a9dfcb 0 77.3%,#f49ab6 0 96.4%,#ffcf9f 0)}
 .chip{display:inline-block;padding:4px 10px;margin:3px;border-radius:99px}
+.nav{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px #0000001a}
+.nav b{display:block;margin-bottom:10px;font-size:17px}
+.nav a{display:block;background:#f5f2f4;border-radius:10px;padding:8px 12px;margin-bottom:7px;text-decoration:none!important}
+.nav a:hover,.nav a:active{background:#f6cedb}
+.stApp:has(#dasbor:target) .nav a[href="#dasbor"],
+.stApp:has(#analisis:target) .nav a[href="#analisis"],
+.stApp:has(#performa:target) .nav a[href="#performa"],
+.stApp:has(#dataset:target) .nav a[href="#dataset"]{background:#e3b7cb;font-weight:700}
 </style>""", unsafe_allow_html=True)
 
 def kartu(judul, isi, anchor=''):
@@ -41,8 +49,12 @@ def muat():
     return MODEL, NAMA
 
 MODEL, NAMA = muat()
-st.sidebar.markdown("""### 🌷 Navigasi
-[🏠 Dasbor](#dasbor)<br>[💬 Analisis Ulasan](#analisis)<br>[📊 Performa Model](#performa)<br>[🗂️ Dataset](#dataset)""", unsafe_allow_html=True)
+st.sidebar.markdown("""<div class="nav"><b>🌷 Navigasi</b>
+<a href="#dasbor" target="_self">🏠 Dasbor</a>
+<a href="#analisis" target="_self">💬 Analisis Ulasan</a>
+<a href="#performa" target="_self">📊 Performa Model</a>
+<a href="#dataset" target="_self">🗂️ Dataset</a>
+</div>""", unsafe_allow_html=True)
 
 st.markdown('<div class="card" id="dasbor"><div class="title">✿ Sentimen Maxim ✿</div>Dasbor klasifikasi ulasan dengan BiLSTM, IndoBERT, dan LIME</div>', unsafe_allow_html=True)
 if 'IndoBERT' not in MODEL:
@@ -65,7 +77,7 @@ with kanan:
             prob = fn([teks])[0]
             k = int(prob.argmax())
             exp = LimeTextExplainer(class_names=NAMA, random_state=42).explain_instance(
-                teks, fn, labels=[k], num_features=8, num_samples=100)
+                teks, fn, labels=[k], num_features=8, num_samples=500)
         chip = ''.join(f'<span class="chip" style="background:{"#a9dfcb" if w > 0 else "#f8b4c8"}">{html.escape(t)} {w:.3f}</span>'
                        for t, w in exp.as_list(label=k))
         ikon = ['😞', '😐', '😊'][k]
