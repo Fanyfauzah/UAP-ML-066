@@ -128,7 +128,7 @@ Buka `http://localhost:7860`. Letakkan `bilstm.pt` dan folder `indobert_maxim/` 
 3. Di share.streamlit.io pilih repositori ini, main file `deploy/streamlit_app.py`, Python 3.12.
 
 ## 🌐 Live Demo
-_Isi tautan demo_
+_tautan demo :_https://uap-ml-066-ccwfrop8gtvxfvcaprcnsy.streamlit.app/
 
 ## 📁 Struktur Proyek
 ```
