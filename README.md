@@ -120,7 +120,7 @@ cd NAMA_FOLDER
 pip install -r requirements.txt
 python app.py
 ```
-Buka `http://localhost:7860`. Letakkan `bilstm.pt` dan folder `indobert_maxim/` di folder proyek (tidak disimpan di GitHub karena ukurannya).
+Buka `http://localhost:7860`. Letakkan `bilstm.pt` dan folder `indobert_maxim/` di folder proyek.
 
 ## ☁️ Deploy (Streamlit Community Cloud)
 1. Unggah isi folder `indobert_maxim/` ke repositori model di Hugging Face.
